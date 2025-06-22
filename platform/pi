@@ -1,0 +1,37 @@
+#!/bin/rc
+
+. lib/common.rc
+
+-def platform pi
+-def objtype arm
+-def format pi
+-def config cmdline.txt
+
+# assume the first SD card
+-def bootdisk /dev/sdM0
+
+-def extraopts \
+	console 0 \
+	nvram $bootdisk/nvram
+
+-def kernel /arm/^(9pi 9pi2)
+if (~ $#service 0) -def service cpu
+
+{
+	echo '[pi0]'
+	echo 'kernel=9pi'
+	echo '[pi1]'
+	echo 'kernel=9pi'
+	echo '[pi2]'
+	echo 'kernel=9pi2'
+	echo '[pi3]'
+	echo 'kernel=9pi2'
+	echo 'core_freq=250'
+	echo '[all]'
+	echo 'gpu_mem=16'
+	echo 'enable_uart=1'
+	echo 'boot_delay=1'
+} | -onto /env/config.txt
+-def bootcode /sys/src/boot/bcm/^(bootcode.bin fixup_cd.dat start_cd.elf LICENCE.broadcom)
+
+-def fatfiles (/env/config.txt $bootcode $kernel)

@@ -1,0 +1,24 @@
+#!/bin/rc
+
+if (! ~ $#* 1) {
+	-log usage: $0 disk
+	-log defines '$9fat' and '$fs'
+	exit usage
+}
+
+-% disk/mbr $1/data
+{
+	echo 'a p1 . .+64M'
+	echo 't p1 FAT32'
+	echo 'a p2 . $'
+	echo 't p2 PLAN9'
+	echo 'A p1'
+	echo 'p'
+	echo 'w'
+	echo 'q'
+} | -into disk/fdisk -b $1/data
+-log
+-% disk/prep -w -a^(nvram fs) -b $1/plan9
+
+-def 9fat $1/dos
+-def fs $1/fs

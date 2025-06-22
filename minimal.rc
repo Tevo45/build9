@@ -2,6 +2,9 @@
 
 rfork ne
 
+if (~ $#* 0) *=pc
+platform=$1
+
 fn sigexit { cleanup }
 
 rm -f /env/^(bootargs nobootprompt)
@@ -10,8 +13,8 @@ rm -f /env/^(bootargs nobootprompt)
 
 service=cpu
 
-←! platform/pc
-←! mkimage 256 minimal.$platform.img
+←! platform/$platform
+←! mkimage 512 minimal.$platform.img
 ←! prepdisk
 ←! prepnvram -c nvram
 ←! prepfs/gefs

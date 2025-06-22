@@ -18,7 +18,12 @@ if (~ $#bootargs 0 && ~ $#nobootprompt 0 && ~ $#bootdisk 1 && ~ $#bootpart 1) {
 
 if (~ $#p9ini 0) {
 	-def p9ini /env/$config
-	-onto $p9ini genconfig/$config $configvars 
+	for (var in $configvars) {
+		if (! ~ $#$var 0)
+			extraopts=($extraopts $var $"$var)
+	}
+	# FIXME the presented output makes no sense as a command
+	-onto $p9ini genconfig/$config $extraopts 
 }
 
 -% disk/format -r 2 -l PLAN9 $fatflags -d $9fat $fatfiles $p9ini

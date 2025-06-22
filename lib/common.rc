@@ -107,6 +107,15 @@ fn -onto {
 	-log
 }
 
+fn -into {
+	ifs=() input=`{cat}
+	-log % $* '<<'
+	-log -n $input
+	-log 
+	echo -n $input | $* >[1=2] || -bail
+	-log
+}
+
 fn -+ {
 	-log % echo $*(2-) '>>'$1
 	echo $*(2-) >>$1 || -bail

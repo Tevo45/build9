@@ -2,7 +2,7 @@
 
 if (! ~ $#* 1) {
 	-log usage: $0 disk
-	echo defines '$9fat' and '$fs'
+	-log defines '$9fat' and '$fs'
 	exit usage
 }
 

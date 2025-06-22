@@ -1,0 +1,16 @@
+#!/bin/rc
+
+rfork e
+
+while (! ~ $#* 0) {
+	{
+		fn $1
+		$1=$"2
+		path=() whatis $1
+	} | tr -d '
+'
+	echo -n ' '
+	shift 2
+}
+
+echo
