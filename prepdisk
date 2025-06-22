@@ -1,0 +1,15 @@
+#!/bin/rc
+
+rfork e
+
+. lib/common.rc
+
+if (~ $#* 0 && ! ~ $#disk 0) *=$disk
+
+if (! ~ $#* 1) {
+	echo usage: $0 [ disk ] >[1=2]
+	exit usage
+}
+
+. part/$format $1 || -bail
+

@@ -1,0 +1,9 @@
+#!/bin/rc
+
+bind -b /mnt/term/$objtype/bin /bin
+bind -b /mnt/term/usr /usr
+cd
+if (~ $#norecur 0) {
+	norecur=1
+	. $home/lib/profile
+}

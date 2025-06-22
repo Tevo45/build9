@@ -1,0 +1,19 @@
+#!/bin/rc
+
+. lib/common.rc
+
+-def platform pc
+-def objtype 386
+-def format mbr
+-def config plan9.ini
+-def mbr /386/mbr
+-def pbs /386/pbs
+
+# assume the first disk, user will get a prompt otherwise
+-def bootdisk /dev/sdC0
+
+-def kernel /386/9pc
+-def bootfile 9pc
+if (~ $#service 0) -def service cpu
+
+-def fatfiles /386/9bootfat $kernel

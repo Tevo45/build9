@@ -1,0 +1,44 @@
+adm
+	timezone
+		*
+lib
+	namespace
+rc
+	+
+$objtype
+	init
+	bin
+		*
+		auth
+			*
+		aux
+			*
+		disk
+			*
+		games
+			*
+		ndb
+			*
+		ip
+			*
+		upas
+			*
+		usb
+			*
+	include
+		+
+	lib
+		*
+		X11
+			+
+		alef
+			+
+		ape
+			+
+	mkfile
+sys
+	lib
+		kbmap
+			+
+tmp
+usr

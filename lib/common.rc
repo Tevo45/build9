@@ -1,0 +1,114 @@
+#!/bin/rc
+
+fn -peek {
+	data=`{dd -quiet 1 -if $1 -of /fd/1 -bs 1 -iseek $2 -count $3}
+	echo $data(1) # up to the first null byte
+}
+
+fn -member {@{ # elem list...
+	elem=$1
+	shift
+	for (arg)
+		if (~ $elem $arg)
+			exit
+	exit nope.
+}}
+
+fn -push { # *list elem
+	$1=($2 $$1)
+}
+
+fn -pushnew { # *list elem
+	if (! -member $2 $$1)
+		-push $1 $2
+}
+
+fn -dispatch { # *hook args...
+	hooks=$$1
+	shift
+	for (hook in $hooks)
+		$hook $*
+}
+
+fn -fire { # *hook args...
+	-dispatch $*
+	rm -f /env/$1 # FIXME remove as we go
+}
+
+fn -die {
+	-log
+	-log !!! error: $*
+	exit $"*
+}
+
+fn -bail {
+	-die $status
+}
+
+fn -reparse {
+	for (var)
+		$var=`{cat /env/$var}
+}
+
+fn -log {
+	echo $* >[1=2]
+}
+
+fn -info {
+	-log '#' $*
+}
+
+fn -% {
+	-log % $*
+#	-log 'cat >/dev/null <<'
+	$* >[1=2] || -bail
+#	-log ''
+	-log
+}
+
+fn ← {
+	ifs=() *=`{$*} && {
+		if(! ~ $#* 0) eval $*
+		if not status=''
+	}
+}
+
+fn ←! {
+	← $* || -bail
+}
+
+fn -export {
+	for (var)
+		whatis $var
+}
+
+fn -def {
+	$1=$*(2-)
+	>[1=2] {
+		echo -n '  '
+		whatis $1
+	}
+	-export $1
+}
+
+fn -defer {
+	for (var) {
+		-pushnew cleanup $var
+		-export $var
+	}
+	-export cleanup
+}
+
+fn -onto {
+	if (~ $#* 1) *=($* cat)
+	-log % $*(2-) '>'$1' <<'
+	$*(2-) | tee $1 >[1=2] || -bail
+	-log 
+	-log
+}
+
+fn -+ {
+	-log % echo $*(2-) '>>'$1
+	echo $*(2-) >>$1 || -bail
+	-log
+}

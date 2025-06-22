@@ -1,0 +1,18 @@
+#!/bin/rc
+
+if (! ~ $#* 1) {
+	-log usage: $0 disk
+	echo defines '$9fat' and '$fs'
+	exit usage
+}
+
+if (~ $#mbr 1) mbrflags=($mbrflags -m $mbr)
+
+-% disk/mbr $mbrflags $1/data
+-% disk/fdisk -abw $1/data
+-% disk/prep -bw -a^(9fat nvram fs) -b $1/plan9
+
+-def 9fat $1/9fat
+-def fs $1/fs
+
+-export 9fat fs

@@ -1,0 +1,24 @@
+#!/bin/rc
+
+rfork e
+
+. lib/common.rc
+
+configvars=($configvars service bootfile bootargs nobootprompt mouseport monitor vgasize)
+
+if (~ $#pbs 1) fatflags=($fatflags -b $pbs)
+
+if (~ $#bootpart 0 && ~ $#fs 1) {
+	bootpart=`{basename $fs}
+}
+
+if (~ $#bootargs 0 && ~ $#nobootprompt 0 && ~ $#bootdisk 1 && ~ $#bootpart 1) {
+	-def nobootprompt 'local!'$bootdisk/$bootpart' '$"fsflags
+}
+
+if (~ $#p9ini 0) {
+	-def p9ini /env/$config
+	-onto $p9ini genconfig/$config $configvars 
+}
+
+-% disk/format -r 2 -l PLAN9 $fatflags -d $9fat $fatfiles $p9ini

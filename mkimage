@@ -1,0 +1,35 @@
+#!/bin/rc
+
+rfork e
+
+. lib/common.rc
+
+if (~ $#* 2) *=($* newdisk)
+
+if (! ~ $#* 3) {
+	-log usage: $0 sizemb image [ srv ]
+	-log defines '$image', '$disk' and '$diskmtpt'
+	exit usage
+}
+
+-def image $2
+
+-% rm -f $image
+-% dd -if /dev/zero -of $image -count 1 -bs 1 -seek `{echo $1 *1024*1024-1 | pc -n}
+
+fn cleanup-image {
+	-% unmount $diskmtpt
+}
+
+-def diskmtpt /n/$3.disk
+-def disk $diskmtpt/sdXX
+
+unmount $diskmtpt >[2]/dev/null
+
+# redirect stdout to /dev/null, otherwise it hangs the shell
+# reading expressions from us
+-% disk/partfs -m $diskmtpt $image >/dev/null
+
+-export diskmtpt disk image
+-defer cleanup-image
+

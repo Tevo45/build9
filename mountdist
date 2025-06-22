@@ -1,0 +1,21 @@
+#!/bin/rc
+
+rfork e
+
+. lib/common.rc
+
+if (! ~ $#* 1) {
+	-log usage: $0 srv
+	-log defines '$source'
+	exit usage
+}
+
+fn cleanup-source {
+	if (~ $#source 1) -% unmount $source
+}
+
+cleanup-source
+
+-def source /n/source
+-% mount $1 $source
+-defer cleanup-source

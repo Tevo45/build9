@@ -1,0 +1,73 @@
+adm
+	timezone
+		+
+$objtype
+	init
+	bin
+		awk
+		auth
+			secstore
+		aux
+			kbdfs
+			listen
+			listen1
+			timesync
+			wpa
+		bind
+		cat
+		cfs
+		chmod
+		dd
+		echo
+		grep
+		ip
+			*
+		ls
+		mkdir
+		mntgen
+		mount
+		mv
+		ndb
+			*
+		ps
+		rc
+		read
+		rm
+		sed
+		sleep
+		srv
+		test
+		tlsclient
+		tlssrv
+		unmount
+		wc
+		xd
+rc
+	lib
+		rcmain
+	bin
+		cpurc
+		cpurc.local	775	sys	sys	lib/root/rc/bin/cpurc.local
+		diskparts
+		dontkill
+		ethermultilink
+		nusbrc
+		psu
+		service
+			tcp17019
+		srvtls
+		termrc
+tmp
+sys
+	lib
+		kbmap
+			+
+lib
+	firmware
+	namespace
+	ndb
+		local
+usr
+	$user
+		lib
+			profile	755	$user	$user	lib/root/usr/profile

@@ -1,0 +1,13 @@
+#!/bin/rc
+
+rfork e
+
+. lib/common.rc
+
+if (! ~ $#* 1) {
+	# TODO allow for more than one proto
+	-log usage: $0 proto
+	exit usage
+}
+
+-% disk/mkfs -v -z 4096 -U -s $source -d $root $1

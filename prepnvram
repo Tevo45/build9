@@ -1,0 +1,31 @@
+#!/bin/rc
+
+rfork e
+
+. lib/common.rc
+
+fn usage {
+	aux/usage
+	-log defines '$nvram' and '$user'
+	exit usage
+}
+
+flagfmt='c:cache cache'
+args='[ nvram ]'
+if (! ifs=() eval `{aux/getflags $*}) usage
+if (~ $#* 0 && ~ $#disk 1) *=($disk/nvram)
+if (! ~ $#* 1) usage
+
+-def nvram $1
+
+if (~ $#cache 1 && test -e $cache) {
+	-info using cached nvram
+	-% dd -if $cache -of $nvram
+}
+if not {
+	if (! test -e $nvram) -% dd -if /dev/zero -of $nvram -bs 512 -count 1
+	-% auth/wrkey
+	if (~ $#cache 1) -% dd -if $nvram -of $cache
+}
+
+-def user `{-peek $nvram 31 28}

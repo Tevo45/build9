@@ -1,0 +1,5 @@
+#!/bin/rc
+
+. lib/common.rc
+
+-fire cleanup $*

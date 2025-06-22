@@ -1,0 +1,23 @@
+#!/bin/rc
+
+rfork ne
+
+fn sigexit { cleanup }
+
+rm -f /env/^(bootargs nobootprompt)
+
+. lib/common.rc
+
+service=cpu
+
+←! platform/pc
+←! mkimage 256 minimal.$platform.img
+←! prepdisk
+←! prepnvram -c nvram
+←! prepfs/gefs
+←! mountdist /srv/boot
+←! install lib/minimal.proto # lib/minimal.proto
+←! setupboot
+
+cleanup
+echo done!

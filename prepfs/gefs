@@ -1,0 +1,55 @@
+#!/bin/rc
+
+rfork e
+
+. lib/common.rc
+
+fn usage {
+	aux/usage
+	-log defines '$rootsrv', '$root', '$adm' and '$fsflags'
+	exit usage
+}
+
+flagfmt='s:rootsrv srv'
+args='[ fs ]'
+if (! ifs=() eval `{aux/getflags $*}) usage
+if (~ $#* 0 && ~ $#fs 1) *=($fs)
+if (! ~ $#* 1) usage
+
+if (~ $#rootsrv 0) rootsrv=gefs.newfs
+
+fs=$1
+-def rootsrv $rootsrv
+
+fn cleanup-gefs {
+	if (test -e /srv/$rootsrv.cmd) {
+		sleep 5 # FIXME ???
+		if (~ $#adm 1) -% unmount $adm
+		if (~ $#root 1) -% unmount $root
+		-+ /srv/$rootsrv.cmd sync
+		-+ /srv/$rootsrv.cmd halt
+		while (test -e /srv/$rootsrv.cmd) sleep 1
+	}
+}
+
+cleanup-gefs
+
+-% gefs -f $fs -r $user
+-% gefs -f $fs -n $rootsrv -SA
+-defer cleanup-gefs
+
+-def adm /n/$rootsrv.adm
+-% mount -N -c /srv/$rootsrv $adm %adm
+{	# TODO make this configurable
+	echo -1:adm:adm:$user
+	echo 0:none::
+	echo 1:sys:sys:$user
+	echo 2:upas:upas:$user
+	echo 3:$user:$user:
+} | -onto /n/$rootsrv.adm/users
+-+ /srv/$rootsrv.cmd users
+
+-def fsflags -A
+
+-def root /n/$rootsrv.root
+-% mount -N -c /srv/$rootsrv $root %main
